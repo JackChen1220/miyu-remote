@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>local.mivoice.hci-live.candidate</string>
+	<key>PayloadUUID</key>
+	<string>A2F04100-A111-47B7-B2B9-10BDEE8AA224</string>
+	<key>PayloadDisplayName</key>
+	<string>米语 HCI 实时采集（非自动移除候选）</string>
+	<key>PayloadOrganization</key>
+	<string>MiVoice local experiment</string>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadDescription</key>
+	<string>独立生成的实验配置，非 Apple 官方签名。用于验证免自动移除的 HCI 实时采集；保留正常采集认证。需手动移除。</string>
+	<key>ConsentText</key>
+	<dict>
+		<key>default</key>
+		<string>此实验配置会启用系统蓝牙实时诊断，可能涉及本机其他蓝牙设备的通信内容。它没有自动移除时间；请仅在同意测试后手动安装，并在测试失败或不再需要时移除。本配置保留正常 HCI 授权，不跳过认证，不启用 HCI 文件追踪。</string>
+	</dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.MobileBluetooth.debug</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>local.mivoice.hci-live.candidate.debug</string>
+			<key>PayloadUUID</key>
+			<string>388C49FE-B14C-4C46-9931-FD7D9AD69916</string>
+			<key>HCITraces</key>
+			<dict>
+				<key>StackDebugEnabled</key>
+				<true/>
+				<key>HCILiveTraces</key>
+				<true/>
+				<key>RawAudioTrace</key>
+				<true/>
+				<key>HIDTrace</key>
+				<true/>
+				<key>HCIFileTraces</key>
+				<false/>
+				<key>HCISkipAuth</key>
+				<false/>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

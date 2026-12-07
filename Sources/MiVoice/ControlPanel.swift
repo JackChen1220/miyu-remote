@@ -75,7 +75,7 @@ final class ControlPanel: NSObject, NSWindowDelegate {
         ])
         let brand = NSImageView(image: PanelStyle.asset("MiVoiceIcon") ?? NSImage())
         brand.widthAnchor.constraint(equalToConstant: 44).isActive = true; brand.heightAnchor.constraint(equalToConstant: 44).isActive = true
-        let name = PanelStyle.vertical([PanelStyle.label("米语", size: 18, weight: .bold), hint("MIYU  ·  0.4.1")], spacing: 3)
+        let name = PanelStyle.vertical([PanelStyle.label("米语", size: 18, weight: .bold), hint("MIYU  ·  0.4.2")], spacing: 3)
         let header = PanelStyle.row([brand, name], spacing: 8)
         sidebar.addSubview(header); header.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([header.topAnchor.constraint(equalTo: sidebar.topAnchor, constant: 54), header.leadingAnchor.constraint(equalTo: sidebar.leadingAnchor, constant: 14), header.trailingAnchor.constraint(equalTo: sidebar.trailingAnchor, constant: -12)])
@@ -213,7 +213,7 @@ final class ControlPanel: NSObject, NSWindowDelegate {
         image.setContentCompressionResistancePriority(.init(1), for: .horizontal)
         image.setContentHuggingPriority(.init(1), for: .horizontal)
         return PanelStyle.vertical([
-            PanelStyle.card("米语 · MIYU", [image, hint("0.4.1 · 小米遥控器语音输入与快捷键控制")]),
+            PanelStyle.card("米语 · MIYU", [image, hint("0.4.2 · 小米遥控器语音输入与快捷键控制")]),
             PanelStyle.card("开源参考", [hint("界面参考 SayAll，使用独立 AppKit 实现。"), hint("mSBC 解码与抓包解析的 MIT 来源见随应用附带的 THIRD_PARTY_NOTICES.md。")])
         ], spacing: 12)
     }

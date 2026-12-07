@@ -11,7 +11,7 @@ from pathlib import Path
 APP_PATH = '/Applications/米语遥控器.app'
 POLICY_DIR = '/Library/Application Support/MiVoice/HCIService'
 POLICY_PATH = POLICY_DIR + '/client.plist'
-VERSION = '0.4.1'
+VERSION = (Path(__file__).resolve().parents[1] / 'VERSION').read_text().strip()
 
 # Validate both before payload replacement and immediately before policy writing.
 # Runtime installation requires no Python, developer tools, or source account.
@@ -123,7 +123,7 @@ def main():
     subprocess.run(['pkgbuild', '--nopayload', '--scripts', str(uninstall_scripts), '--identifier', 'local.mivoice.hci.capture.uninstall',
                     '--version', VERSION, str(destination / '米语-卸载后台采集服务.pkg')], check=True)
     architectures = subprocess.check_output(['lipo', '-archs', str(app / 'Contents/MacOS/MiVoice')], text=True).strip().split()
-    inventory = {'version': VERSION, 'packaging_revision': 2, 'installed': False,
+    inventory = {'version': VERSION, 'packaging_revision': 3, 'installed': False,
                  'client_user_binding': 'destination console user at install time', 'client_code_hash': code_hash,
                  'architectures': architectures, 'application': APP_PATH,
                  'helper': APP_PATH + '/Contents/Helpers/local.mivoice.hci.service',

@@ -2,7 +2,21 @@
 
 <img src="Resources/MiVoiceIcon.png" width="80" alt="米语图标">
 
-按住小米遥控器的麦克风说话，松开后由微信输入法输入文字，按确认发送。Mac 原生菜单栏工具，当前版本 **0.4.1**。
+按住小米遥控器的麦克风说话，松开后由微信输入法输入文字，按确认发送。Mac 原生菜单栏工具，当前版本 **0.4.2**。
+
+## 安装
+
+先安装[微信输入法](https://z.weixin.qq.com/)与 [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole#installation-instructions)，准备带 Swift 6 的 Command Line Tools 和 Python 3，然后：
+
+```bash
+git clone https://github.com/JackChen1220/miyu-remote.git
+cd miyu-remote
+./install.sh
+```
+
+脚本会检查环境、本机构建、打开 macOS 安装向导；首次系统权限由使用者在自己电脑确认。详细步骤见 [安装指南](docs/INSTALL.md)。[Release](https://github.com/JackChen1220/miyu-remote/releases/latest) 提供源码与标明架构的干净发布包。
+
+本地构建目前仍是 ad-hoc 签名，未公证；预编译包不保证下载后无系统提示。米语使用系统级蓝牙诊断、输入监控和辅助功能，语音由微信输入法识别。安装前可阅读 [隐私说明](PRIVACY.md) 和 [安全说明](SECURITY.md)。
 
 ## 已支持的设备
 
@@ -11,7 +25,7 @@
 ## 使用方式
 
 1. 蓝牙配对遥控器，安装微信输入法与 BlackHole 2ch。
-2. 安装米语及 `config/MiVoice-HCI.mobileconfig`，完成首次系统批准，见 [安装与迁移](docs/MIGRATION.md)。
+2. 安装米语及 `config/MiVoice-HCI.mobileconfig`，完成首次系统批准，见 [安装指南](docs/INSTALL.md)。
 3. 微信输入法和米语都选择“长按 Fn”语音快捷键，允许微信输入法使用麦克风。
 4. 在米语中启动控制，点击目标输入框，按住麦克风键说话，松开等文字出现，按确认发送。
 
@@ -70,7 +84,8 @@ python3 -m unittest discover -s Tests/PackagingTests -v
 
 本地构建采用 ad-hoc 签名，未做 Developer ID 签名或公证。跨电脑推荐从源码本机构建安装。系统权限、后台服务批准和蓝牙配对须在目标 Mac 完成，不能复制旧机授权文件。
 
-- [Mac mini 安装与迁移](docs/MIGRATION.md)
+- [安装与升级](docs/INSTALL.md)
+- [另一台 Mac 安装与迁移](docs/MIGRATION.md)
 - [给 Mac mini 上 Codex 的安装任务](docs/MINI_CODEX_PROMPT.md)
 - [实现与排查流程](docs/ARCHITECTURE.md)
 - [版本与验证范围](docs/VALIDATION.md)

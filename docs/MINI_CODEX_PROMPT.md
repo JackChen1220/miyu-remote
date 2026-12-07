@@ -2,7 +2,7 @@
 
 请在这台 Mac mini 上安装“米语遥控器”。我授权你检查环境、读取迁移包／项目、构建、运行测试并准备和打开安装包；系统密码、描述文件、输入监控、辅助功能和后台项目批准由我在系统窗口完成，不向聊天提供密码。
 
-项目为私有仓库 https://github.com/JackChen1220/miyu-remote 。若当前目录已有从 AirDrop 解压的迁移包，优先解压其中“米语遥控器-完整源码.zip”到我自己的项目目录并使用。否则通过这台电脑已配置的 GitHub 登录获取；没有认证时让我从登录后的 GitHub 下载 ZIP，不复制另一台 Mac 的 SSH 私钥。
+项目仓库为 https://github.com/JackChen1220/miyu-remote 。若当前目录已有从 AirDrop 解压的迁移包，优先解压其中“米语遥控器-完整源码.zip”到我自己的项目目录并使用。仓库公开后可直接通过 HTTPS 克隆或下载源码 ZIP，不复制另一台 Mac 的 SSH 私钥；若仍为私有仓库则使用本机已有认证。
 
 请先读项目 README.md、docs/MIGRATION.md、docs/ARCHITECTURE.md 与适用的 AGENTS.md，然后完成：
 

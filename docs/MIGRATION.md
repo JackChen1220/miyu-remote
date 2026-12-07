@@ -1,6 +1,6 @@
 # 在另一台 Mac / Mac mini 安装米语
 
-推荐把迁移包通过 AirDrop 发送到 Mac mini，解压后让那台电脑上的 Codex 按 `给Macmini上Codex的安装任务.md` 操作。也可以登录同一 GitHub 账号，从私有仓库下载源码 ZIP；同一 Codex 账号本身不代表有远程执行权限。
+推荐把迁移包通过 AirDrop 发送到 Mac mini，解压后让那台电脑上的 Codex 按 `给Macmini上Codex的安装任务.md` 操作。也可以从 GitHub 下载公开源码，在目标 Mac 按 [安装指南](INSTALL.md) 安装；同一 Codex 账号本身不代表有远程执行权限。
 
 ## 1. 准备目标电脑
 
@@ -23,7 +23,7 @@ python3 -m unittest discover -s Tests/PackagingTests -v
 open 'outputs/免重复授权安装包/米语-免重复授权安装.pkg'
 ```
 
-迁移包另附 `Apple-Silicon安装包/`，仅供 M 系列 Mac 使用。它采用本地 ad-hoc 签名，未公证；若系统拦截，优先在 Mini 从源码构建，不关闭 Gatekeeper 等系统保护。Intel 不使用该二进制包。
+arm64 发布包另附 `Apple-Silicon安装包/`，仅供 M 系列 Mac 使用。它采用本地 ad-hoc 签名，未公证；若系统拦截，优先在 Mini 从源码构建，不关闭 Gatekeeper 等系统保护。Intel 不使用该二进制包。
 
 安装包将应用放到 `/Applications/米语遥控器.app`，在安装时绑定 Mini 当前登录用户，设置 root 所有的受限策略。请在准备使用米语的账号内安装，暂不支持多个本地账号同时共享后台策略。升级前先在旧应用“权限与设置”移除后台服务、退出应用，再安装匹配的新包。
 
@@ -44,13 +44,13 @@ open 'outputs/免重复授权安装包/米语-免重复授权安装.pkg'
 
 ## 5. 迁移快捷键（可选）
 
-迁移包内的 `米语偏好设置.json` 仅包含快捷键、语音触发键和自动切换输入选项。先退出 Mini 的米语，再在源码目录执行：
+公开发布包默认不带个人设置；若用户自行导出了 `米语偏好设置.json`，它仅包含快捷键、语音触发键和自动切换输入选项。先退出 Mini 的米语，再在源码目录执行：
 
 ```bash
 python3 script/preferences.py import '/实际路径/米语偏好设置.json'
 ```
 
-以后可在原 Mac 导出：
+可在原 Mac 导出后私下传输：
 
 ```bash
 python3 script/preferences.py export '米语偏好设置.json'

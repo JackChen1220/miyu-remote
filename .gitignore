@@ -10,3 +10,10 @@ outputs/
 !Tests/MiVoiceCoreTests/Fixtures/*.pcm
 __pycache__/
 *.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.p8
